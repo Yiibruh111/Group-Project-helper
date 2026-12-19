@@ -59,11 +59,11 @@ function getInitialNotificationPermission(): NotificationPermission | 'unsupport
 }
 
 const NAV_TABS: Array<{ key: ViewTab; label: string }> = [
-  { key: 'checklist', label: 'Checklist' },
-  { key: 'rubric', label: 'Rubric Guide' },
-  { key: 'gantt', label: 'Gantt Chart' },
+  { key: 'checklist', label: 'Tasks' },
+  { key: 'rubric', label: 'Rubric' },
+  { key: 'gantt', label: 'Timeline' },
   { key: 'team', label: 'Team' },
-  { key: 'reminders', label: 'Reminders' },
+  { key: 'reminders', label: 'Alerts' },
 ];
 
 export default function App() {
