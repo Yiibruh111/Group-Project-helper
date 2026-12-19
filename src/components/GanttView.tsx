@@ -108,11 +108,11 @@ export function GanttView({ assignment, tasks, members, onSelectTask }: GanttVie
       {/* Simple header */}
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <h2 className="font-display text-2xl font-semibold text-[#0F172A]">
+          <h2 className="font-display text-2xl font-semibold text-[#0F172A] tracking-tight">
             Timeline
           </h2>
-          <p className="text-sm text-[#475569] mt-1">
-            {formatShortDate(timeline.minIso)} – {formatShortDate(timeline.maxIso)} · Click any bar to adjust dates or owner.
+          <p className="text-xs font-mono text-[#64748B] mt-1 tabular-nums">
+            {formatShortDate(timeline.minIso)} – {formatShortDate(timeline.maxIso)}
           </p>
         </div>
 

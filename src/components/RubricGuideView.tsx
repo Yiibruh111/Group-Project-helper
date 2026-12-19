@@ -94,11 +94,11 @@ export function RubricGuideView({
   return (
     <div className="space-y-8 max-w-4xl">
       <div>
-        <h2 className="font-display text-2xl font-semibold text-[#0F172A]">
-          What you’re graded on
+        <h2 className="font-display text-2xl font-semibold text-[#0F172A] tracking-tight">
+          Rubric
         </h2>
-        <p className="text-sm text-[#475569] mt-1">
-          Only the essentials—each rubric criterion and requirement summed up in plain language.
+        <p className="text-sm text-[#64748B] mt-0.5">
+          Key weights and scoring tips.
         </p>
       </div>
 

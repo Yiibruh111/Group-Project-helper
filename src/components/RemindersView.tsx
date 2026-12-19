@@ -177,12 +177,9 @@ export function RemindersView({
   return (
     <div className="space-y-6">
       <div>
-        <h2 className="font-display text-xl font-semibold text-[#0F172A]">
-          Deadline reminders &amp; notifications
+        <h2 className="font-display text-2xl font-semibold text-[#0F172A] tracking-tight">
+          Alerts
         </h2>
-        <p className="text-sm text-[#475569] mt-0.5">
-          Control browser push alerts and review upcoming due dates in one focused feed.
-        </p>
       </div>
 
       {/* Push notification preferences */}

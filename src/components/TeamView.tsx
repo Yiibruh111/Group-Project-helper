@@ -156,12 +156,9 @@ export function TeamView({
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-4">
         <div>
-          <h2 className="font-display text-xl font-semibold text-[#0F172A]">
-            Groupmates &amp; workload
+          <h2 className="font-display text-2xl font-semibold text-[#0F172A] tracking-tight">
+            Team
           </h2>
-          <p className="text-sm text-[#475569] mt-0.5">
-            Add team members, monitor hours fairly, and distribute unassigned tasks automatically.
-          </p>
         </div>
 
         {members.length > 0 && unassignedTasks.length > 0 && (

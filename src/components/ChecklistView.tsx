@@ -137,25 +137,46 @@ export function ChecklistView({
   };
 
   const progressPct = stats.total > 0 ? Math.round((stats.done / stats.total) * 100) : 0;
+  const [showFullSummary, setShowFullSummary] = useState(false);
+
+  const shortSummary = useMemo(() => {
+    const raw = (assignment.overviewSummary || '').trim();
+    if (raw.length <= 135) return raw;
+    const firstSentence = raw.match(/^[^.!?]+[.!?]/);
+    if (firstSentence && firstSentence[0].length <= 165) return firstSentence[0];
+    return `${raw.slice(0, 130).trimEnd()}…`;
+  }, [assignment.overviewSummary]);
+  const hasLongSummary = (assignment.overviewSummary || '').trim().length > shortSummary.length;
 
   return (
-    <div className="space-y-6 max-w-5xl">
-      {/* Friendly summary card */}
-      <section className="bg-white border border-[#E2E6ED] rounded-xl p-6">
+    <div className="space-y-5 max-w-5xl">
+      {/* Compact dashboard summary card */}
+      <section className="bg-white border border-[#E2E6ED] rounded-xl p-5">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <div className="max-w-[60ch]">
+          <div className="max-w-[58ch]">
             <p className="text-xs font-mono text-[#64748B] mb-1">
               {assignment.courseCode || 'Assignment'}
               {assignment.finalDeadline && ` · Due ${formatShortDate(assignment.finalDeadline)}`}
             </p>
-            <p className="text-sm text-[#334155] leading-relaxed">{assignment.overviewSummary}</p>
+            <p className="text-sm text-[#334155] leading-relaxed">
+              {showFullSummary ? assignment.overviewSummary : shortSummary}
+              {hasLongSummary && (
+                <button
+                  type="button"
+                  onClick={() => setShowFullSummary((v) => !v)}
+                  className="ml-1.5 text-xs font-medium text-[#3730A3] hover:underline cursor-pointer"
+                >
+                  {showFullSummary ? 'Less' : 'More'}
+                </button>
+              )}
+            </p>
           </div>
           <div className="shrink-0 sm:text-right">
-            <p className="text-3xl font-display font-bold text-[#0F172A] tabular-nums">
+            <p className="text-3xl font-display font-bold text-[#0F172A] tabular-nums tracking-tight">
               {progressPct}%
             </p>
             <p className="text-xs text-[#64748B] tabular-nums">
-              {stats.done} of {stats.total} done
+              {stats.done}/{stats.total} done
             </p>
           </div>
         </div>
@@ -167,15 +188,15 @@ export function ChecklistView({
           />
         </div>
 
-        <div className="mt-4 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs text-[#475569]">
+        <div className="mt-3.5 flex flex-wrap items-center gap-x-5 gap-y-1 text-xs text-[#64748B]">
           <span>
-            <strong className="font-mono text-[#0F172A] tabular-nums">{stats.dueSoon}</strong> due this week
+            <strong className="font-mono text-[#0F172A] tabular-nums">{stats.dueSoon}</strong> due soon
           </span>
           <span>
             <strong className="font-mono text-[#0F172A] tabular-nums">{stats.unassigned}</strong> unassigned
           </span>
           <span>
-            <strong className="font-mono text-[#0F172A] tabular-nums">{members.length}</strong> teammate{members.length === 1 ? '' : 's'}
+            <strong className="font-mono text-[#0F172A] tabular-nums">{members.length}</strong> member{members.length === 1 ? '' : 's'}
           </span>
         </div>
       </section>
