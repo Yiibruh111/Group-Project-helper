@@ -1,0 +1,6 @@
+{
+  "name": "BriefMap",
+  "description": "Turn assignment instruction PDFs into interactive checklists, plain-English rubric guides, groupmate task assignments, Gantt charts, and deadline reminders.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

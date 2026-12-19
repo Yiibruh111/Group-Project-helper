@@ -1,0 +1,278 @@
+{
+  "entities": {
+    "Assignment": {
+      "title": "Assignment",
+      "description": "A parsed academic assignment brief containing metadata, deadlines, requirements, and grading rubrics.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning user.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Title of the assignment.",
+          "maxLength": 200
+        },
+        "courseCode": {
+          "type": "string",
+          "description": "Optional course code or subject label.",
+          "maxLength": 60
+        },
+        "overviewSummary": {
+          "type": "string",
+          "description": "Plain-English summary of what the assignment asks for.",
+          "maxLength": 2500
+        },
+        "sourceFileName": {
+          "type": "string",
+          "description": "Original PDF filename or sample marker.",
+          "maxLength": 200
+        },
+        "finalDeadline": {
+          "type": "string",
+          "description": "ISO date YYYY-MM-DD for final submission.",
+          "maxLength": 20,
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$|^$"
+        },
+        "keyDeadlines": {
+          "type": "array",
+          "description": "Extracted milestones and intermediate deadlines (max 20)."
+        },
+        "requirements": {
+          "type": "array",
+          "description": "Extracted requirements with plain-English explanations (max 40)."
+        },
+        "rubrics": {
+          "type": "array",
+          "description": "Extracted grading rubric criteria with plain explanations and scoring tips (max 30)."
+        },
+        "notifyLeadDays": {
+          "type": "array",
+          "description": "Lead-time reminder days before deadline (max 5)."
+        },
+        "notificationsEnabled": {
+          "type": "boolean",
+          "description": "Whether browser reminders are enabled for this assignment."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "title",
+        "courseCode",
+        "overviewSummary",
+        "sourceFileName",
+        "finalDeadline",
+        "keyDeadlines",
+        "requirements",
+        "rubrics",
+        "notifyLeadDays",
+        "notificationsEnabled",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Task": {
+      "title": "Task",
+      "description": "An actionable checklist and Gantt timeline task linked to an assignment.",
+      "type": "object",
+      "properties": {
+        "assignmentId": {
+          "type": "string",
+          "description": "Parent assignment document ID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning user.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "description": "Concise action title.",
+          "maxLength": 200
+        },
+        "description": {
+          "type": "string",
+          "description": "Detailed task instructions from the brief.",
+          "maxLength": 1500
+        },
+        "plainExplanation": {
+          "type": "string",
+          "description": "Plain-English explanation of how to complete this task.",
+          "maxLength": 1500
+        },
+        "phase": {
+          "type": "string",
+          "description": "Workflow phase grouping for checklist and Gantt chart.",
+          "maxLength": 80
+        },
+        "rubricCriterion": {
+          "type": "string",
+          "description": "Optional rubric criterion linked to this task.",
+          "maxLength": 160
+        },
+        "deliverable": {
+          "type": "string",
+          "description": "Concrete output expected when task is finished.",
+          "maxLength": 300
+        },
+        "status": {
+          "type": "string",
+          "enum": ["todo", "in_progress", "done"],
+          "description": "Current progress state."
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["high", "medium", "low"],
+          "description": "Task importance level."
+        },
+        "estimatedHours": {
+          "type": "number",
+          "description": "Estimated effort in hours (0 to 500)."
+        },
+        "startDate": {
+          "type": "string",
+          "description": "ISO start date YYYY-MM-DD.",
+          "maxLength": 20
+        },
+        "dueDate": {
+          "type": "string",
+          "description": "ISO due date YYYY-MM-DD.",
+          "maxLength": 20
+        },
+        "assigneeId": {
+          "type": "string",
+          "description": "Assigned groupmate document ID or empty string.",
+          "maxLength": 128
+        },
+        "snoozedUntil": {
+          "type": "string",
+          "description": "Optional ISO date string until which deadline reminders are snoozed.",
+          "maxLength": 20
+        },
+        "order": {
+          "type": "number",
+          "description": "Display order index."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "assignmentId",
+        "ownerId",
+        "title",
+        "description",
+        "plainExplanation",
+        "phase",
+        "rubricCriterion",
+        "deliverable",
+        "status",
+        "priority",
+        "estimatedHours",
+        "startDate",
+        "dueDate",
+        "assigneeId",
+        "snoozedUntil",
+        "order",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "Member": {
+      "title": "Member",
+      "description": "A groupmate assigned to an assignment (PII strictly isolated to the owner).",
+      "type": "object",
+      "properties": {
+        "assignmentId": {
+          "type": "string",
+          "description": "Parent assignment document ID.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the owning user.",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Groupmate display name.",
+          "maxLength": 100
+        },
+        "role": {
+          "type": "string",
+          "description": "Team role or specialty.",
+          "maxLength": 100
+        },
+        "email": {
+          "type": "string",
+          "description": "Optional groupmate email address (private to owner).",
+          "maxLength": 160
+        },
+        "color": {
+          "type": "string",
+          "description": "Hex accent color for avatar and Gantt grouping.",
+          "maxLength": 20
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "assignmentId",
+        "ownerId",
+        "name",
+        "role",
+        "email",
+        "color",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/assignments/{assignmentId}": {
+      "schema": { "$ref": "#/entities/Assignment" },
+      "description": "Top-level owner-scoped assignment records."
+    },
+    "/assignments/{assignmentId}/tasks/{taskId}": {
+      "schema": { "$ref": "#/entities/Task" },
+      "description": "Subcollection of interactive checklist and Gantt tasks for an assignment."
+    },
+    "/assignments/{assignmentId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/Member" },
+      "description": "Subcollection of groupmates for an assignment (owner-isolated PII)."
+    }
+  }
+}
